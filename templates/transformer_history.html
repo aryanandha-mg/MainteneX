@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Inspection History</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+/* ===== Header/Navbar ===== */
+.navbar-custom {
+    background: rgba(15,23,42,0.7);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    color: #38bdf8 !important;
+    font-size: 22px;
+}
+
+.nav-link {
+    color: #cbd5e1 !important;
+    margin-left: 20px;
+    transition: 0.3s;
+}
+
+.nav-link:hover {
+    color: #38bdf8 !important;
+}
+</style>
+</head>
+
+<body style="background:#0f172a;color:white;">
+    <!-- ===== HEADER ===== -->
+<nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="#">MainteneX</a>
+        <div>
+            <a class="nav-link d-inline" href="{{ url_for('transformer_main') }}">Dashboard</a>
+            <a class="nav-link d-inline" href="/transformer_list">Transformers</a>
+            <a class="nav-link d-inline" href="{{ url_for('transformer') }}">Risk Assessment</a>
+            <a class="nav-link d-inline" href="{{ url_for('transformer_history') }}">History</a>
+            <a class="nav-link d-inline" href="/logout">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-5" style="padding-top:80px;">
+
+<h2 class="text-info mb-4">
+Transformer Inspection History
+</h2>
+
+<table class="table table-dark table-striped">
+
+<thead>
+<tr>
+
+<th>Transformer ID</th>
+<th>Infrared</th>
+<th>Visual</th>
+<th>Oil Leak</th>
+<th>Loading</th>
+<th>Risk</th>
+<th>Confidence</th>
+<th>Inspection Time</th>
+
+</tr>
+</thead>
+
+<tbody>
+
+{% for h in history %}
+
+<tr>
+
+<td>{{h[0]}}</td>
+<td>{{h[1]}}</td>
+<td>{{h[2]}}</td>
+<td>{{h[3]}}</td>
+<td>{{h[4]}}</td>
+
+<td>
+
+{% if h[5] == "High" %}
+<span class="badge bg-danger">High</span>
+{% elif h[5] == "Medium" %}
+<span class="badge bg-warning">Medium</span>
+{% else %}
+<span class="badge bg-success">Low</span>
+{% endif %}
+
+</td>
+
+<td>{{h[6]}} %</td>
+
+<td>{{h[7]}}</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</body>
+</html>

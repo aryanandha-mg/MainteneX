@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Add Pipeline Asset | MainteneX</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+
+body {
+    background: linear-gradient(rgba(15, 23, 42, 0.82), rgba(15, 23, 42, 0.92)),
+                url("{{ url_for('static', filename='images/water.jpg') }}") no-repeat center center fixed;
+    background-size: cover;
+    color: #f1f5f9;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+        .navbar-custom {
+    background: rgba(15,23,42,0.7);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    color: #38bdf8 !important;
+    font-size: 22px;
+}
+
+.nav-link {
+    color: #cbd5e1 !important;
+    margin-left: 20px;
+    transition: 0.3s;
+}
+
+.nav-link:hover {
+    color: #38bdf8 !important;
+}
+
+/* card */
+
+.card-modern {
+    background: rgba(30, 41, 59, 0.72);
+    backdrop-filter: blur(14px);
+    border-radius: 18px;
+    padding: 3rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    margin-top: 100px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.55);
+}
+
+/* title */
+
+.page-title{
+    color:#38bdf8;
+    font-weight:700;
+}
+
+/* inputs */
+
+.form-control {
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid #334155;
+    color: white;
+    border-radius: 10px;
+}
+
+.form-control:focus {
+    background: rgba(15, 23, 42, 0.85);
+    color: white;
+    border-color: #38bdf8;
+    box-shadow: 0 0 10px rgba(56,189,248,0.5);
+}
+
+/* labels */
+
+label{
+    font-size:14px;
+    color:#cbd5e1;
+}
+
+/* button */
+
+.btn-modern { 
+    background: #38bdf8; 
+    font-weight: 700; 
+    border-radius: 10px; 
+    color: #0f172a;
+    transition: 0.3s;
+}
+
+.btn-modern:hover { 
+    background: #7dd3fc; 
+    transform: translateY(-2px);
+    box-shadow:0 10px 20px rgba(56,189,248,0.4);
+}
+
+</style>
+</head>
+
+<body>
+<nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+               <i class="bi bi-shield-check me-2"></i>MainteneX
+            </a>
+
+            <div class="ms-auto d-flex align-items-center">
+                <a class="nav-link" href="/pipeline"></i>Dashboard</a>
+                   <a class="nav-link" href="/pipeline_list">Pipelines</a>
+                <a class="nav-link" href="/pipeline_history">History</a>
+                <a class="nav-link text-danger" href="/logout">
+                <i class="bi bi-box-arrow-right"></i>Logout</a>
+            </div>
+
+        </div>
+    </nav>
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card-modern">
+                <h2 class="page-title mb-3"> Register New Pipeline</h2>
+                <p class="text-secondary">Enter the pipeline design specifications used for predictive maintenance analysis.</p>
+                <hr style="border-color: rgba(255,255,255,0.08);">
+
+                <form action="/add_pipeline" method="POST">
+                    <div class="row g-4 mt-2">
+                        <div class="col-md-6">
+                            <label class="mb-2"><i class="fa-solid fa-id-card"></i> Pipeline ID</label>
+                            <input type="text" name="pipeline_id" class="form-control" placeholder="PL-X01" required>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <label class="mb-2"><i class="fa-solid fa-ruler"></i> Pipe Size (mm)</label>
+                            <input type="number" name="pipe_size" class="form-control" placeholder="0.00">
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <label class="mb-2"><i class="fa-solid fa-layer-group"></i> Thickness (mm)</label>
+                            <input type="number" step="0.1" min="0" name="thickness" class="form-control" placeholder="e.g. 12.5" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="mb-2"><i class="fa-solid fa-industry"></i> Material</label>
+                            <select name="material" class="form-control" required>
+                                <option value="0">Carbon Steel</option>
+                                <option value="1">Fiberglass</option>
+                                <option value="2">HDPE</option>
+                                <option value="3">PVC</option>
+                                <option value="4">Stainless Steel</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="mb-2"><i class="fa-solid fa-shield-halved"></i> Grade Rating</label>
+                            <select name="grade" class="form-control" required>
+                                <option value="0">API 5L X42</option>
+                                <option value="1">API 5L X52</option>
+                                <option value="2">API 5L X65</option>
+                                <option value="3">ASTM A106 Grade B</option>
+                                <option value="4">ASTM A333 Grade 6</option>
+                            </select>
+                        </div>
+                   </div>
+                    <div class="mt-5 d-flex gap-3">
+                        <button type="submit" class="btn btn-modern px-5 py-2">
+                        <i class="fa-solid fa-check"></i> Register</button>
+                        <a href="{{ url_for('pipeline_main') }}" class="btn btn-outline-light px-4 py-2" style="border-radius: 10px;">Cancel</a>
+                   </div>
+             </form>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

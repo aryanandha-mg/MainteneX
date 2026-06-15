@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Transformer Intelligence Module</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+html, body {
+    height: 100%;
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+}
+/* ===== Header/Navbar ===== */
+.navbar-custom {
+    background: rgba(15,23,42,0.7);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    color: #38bdf8 !important;
+    font-size: 22px;
+}
+
+.nav-link {
+    color: #cbd5e1 !important;
+    margin-left: 20px;
+    transition: 0.3s;
+}
+
+.nav-link:hover {
+    color: #38bdf8 !important;
+}
+/* ===== ALERT BANNER ===== */
+/* ===== ALERT TICKER ===== */
+
+.alert-ticker{
+
+display:flex;
+
+align-items:center;
+
+background:#b91c1c;
+
+color:white;
+
+margin-top:80px;
+
+height:45px;
+
+border-radius:8px;
+
+overflow:hidden;
+
+box-shadow:0 4px 15px rgba(0,0,0,0.4);
+
+}
+
+
+/* alert label */
+
+.ticker-label{
+background:#7f1d1d;
+padding:0 18px;
+font-weight:700;
+height:100%;
+display:flex;
+align-items:center;
+}
+
+
+/* scrolling area */
+
+.ticker-text{
+flex:1;
+overflow:hidden;
+white-space:nowrap;
+}
+
+/* moving animation */
+
+.ticker-move{
+display:inline-block;
+padding-left:100%;
+animation:scrollTicker 18s linear infinite;
+font-weight:500;
+}
+
+
+/* animation */
+
+@keyframes scrollTicker{
+
+   0%{
+   transform:translateX(0);
+    }
+   100%{
+     transform:translateX(-100%);
+    }
+}
+/* Premium Background */
+body {
+    background:
+        linear-gradient(rgba(15,23,42,0.75), rgba(15,23,42,0.85)),
+        url("https://etimg.etb2bimg.com/photo/128533853.cms") 
+        no-repeat center center fixed;
+
+    background-size: cover;
+    color: #e2e8f0;
+}
+
+/* Hero */
+.hero-section {
+    padding: 100px 20px 60px 20px;
+    text-align: center;
+}
+
+.hero-title {
+    font-size: 44px;
+    font-weight: 700;
+    color: #38bdf8;
+    text-shadow: 0 0 25px rgba(56,189,248,0.5);
+}
+
+.hero-subtitle {
+    font-size: 18px;
+    color: #cbd5e1;
+    margin-top: 15px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Glass Cards */
+.card-modern {
+    background: rgba(72, 100, 145, 0.75);
+    backdrop-filter: blur(12px);
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+    transition: 0.3s;
+}
+
+.card-modern:hover {
+    transform: translateY(-6px);
+}
+
+/* KPI */
+.kpi {
+    font-size: 36px;
+    font-weight: bold;
+}
+
+/* Button */
+.btn-modern {
+    background: #38bdf8;
+    color: white;
+    padding: 12px 30px;
+    border-radius: 12px;
+    font-weight: 600;
+    border: none;
+    transition: 0.3s;
+    box-shadow: 0 0 20px rgba(56,189,248,0.5);
+}
+
+.btn-modern:hover {
+    transform: scale(1.07);
+    box-shadow: 0 0 30px rgba(56,189,248,0.8);
+}
+
+/* ===== Footer ===== */
+.footer-custom {
+    margin-top: 80px;
+    padding: 40px 0;
+    background: rgba(15,23,42,0.85);
+    border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.footer-custom h6 {
+    color: #38bdf8;
+}
+
+.footer-custom p,
+.footer-custom a {
+    color: #94a3b8;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.footer-custom a:hover {
+    color: #38bdf8;
+}
+
+.section-spacing {
+    padding: 60px 0;
+}
+
+</style>
+</head>
+
+<body>
+<!-- ===== HEADER ===== -->
+<nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="#">MainteneX</a>
+        <div>
+            <a class="nav-link d-inline" href="{{ url_for('transformer_main') }}">Dashboard</a>
+            <a class="nav-link d-inline" href="/transformer_list">Transformers</a>
+            <a class="nav-link d-inline" href="{{ url_for('transformer') }}">Risk Assessment</a>
+            <a class="nav-link d-inline" href="{{ url_for('transformer_history') }}">History</a>
+            <a class="nav-link d-inline" href="/logout">Logout</a>
+        </div>
+    </div>
+</nav>
+{% if high_risk > 0 %}
+
+<div class="alert-ticker">
+
+<div class="ticker-label">
+⚠ ALERT
+</div>
+
+<div class="ticker-text">
+
+<div class="ticker-move">
+
+{% for t in high_risk_list %}
+
+🚨 Transformer {{t[0]}} is in HIGH RISK condition. 
+Last inspection: {{t[2]}}. Immediate maintenance required. &nbsp;&nbsp;&nbsp;
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</div>
+
+{% endif %}
+<!-- HERO -->
+<div class="hero-section">
+    <h1 class="hero-title">⚡ Transformer Intelligence Module</h1>
+    <p class="hero-subtitle">
+        AI-powered predictive maintenance using infrared diagnostics,
+        load analytics, and intelligent risk classification.
+    </p>
+
+    <div class="mt-4">
+        <a href="{{ url_for('transformer') }}" class="btn btn-modern">
+            Start Risk Assessment
+        </a>
+    </div>
+</div>
+
+<!-- KPI SECTION -->
+<div class="container section-spacing">
+    <div class="row g-4 text-center">
+
+        <div class="col-md-4">
+            <div class="card-modern">
+                <h6>Total Transformers</h6>
+                <div class="kpi text-info">{{ total_transformers }}</div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card-modern">
+                <h6>High Risk Assets</h6>
+                <div class="kpi text-danger">{{ high_risk }}</div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card-modern">
+                <h6>Model Accuracy</h6>
+                <div class="kpi text-success">96.4%</div>
+            </div>
+        </div>
+
+    </div>
+</div>
+<div class="container mt-4 text-end">
+    <a href="/add_transformer" class="btn btn-modern">
+        <i class="bi bi-plus-lg"></i> + Add New Transformer
+    </a>
+</div>
+
+
+<div class="container section-spacing">
+
+  <div class="row g-4">
+
+    <!-- Run Inspection Card -->
+    <div class="col-md-6">
+      <div class="card-modern text-center p-4">
+
+        <h4 class="mb-2">Run Transformer Inspection</h4>
+        <p class="text-light">
+          Perform AI-based inspection and predict transformer risk.
+        </p>
+
+        <a href="{{ url_for('transformer') }}" class="btn btn-modern mt-2">
+          Start Inspection
+        </a>
+
+      </div>
+    </div>
+
+    <!-- History Card -->
+    <div class="col-md-6">
+      <div class="card-modern text-center p-4">
+
+        <h4 class="mb-2">Inspection History</h4>
+        <p class="text-light">
+          View all inspected transformers and their predicted risk levels.
+        </p>
+
+        <a href="{{ url_for('transformer_history') }}" class="btn btn-modern mt-2">
+          View History
+        </a>
+
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- CHART SECTION -->
+<div class="container section-spacing">
+<div class="card-modern">
+
+<h5 class="mb-4">Transformer Risk Distribution</h5>
+
+<div style="width:350px;margin:auto;">
+<canvas id="riskChart"></canvas>
+</div>
+
+</div>
+</div>
+
+<!-- INFO SECTION -->
+<div class="container section-spacing">
+    <div class="card-modern">
+        <h5>AI Monitoring Overview</h5>
+        <p>
+            MainteneX leverages machine learning models to predict transformer failure
+            risks using infrared scan results, oil leakage levels, load patterns,
+            and visual inspection scores.
+        </p>
+    </div>
+</div>
+
+<!-- Info Section -->
+   
+<div class="row text-center mt-5"> 
+    <div class="col-md-4"> 
+        <h6 class="text-info">Infrared Diagnostics</h6> 
+        <p class="text-soft-white">Thermal anomaly detection using AI models.</p> 
+    </div> 
+    <div class="col-md-4"> 
+        <h6 class="text-warning">Load Monitoring</h6> 
+        <p class="text-soft-white">Continuous current analysis for overload prediction.</p> 
+    </div> 
+    <div class="col-md-4"> 
+        <h6 class="text-success">Risk Classification</h6> 
+        <p class="text-soft-white">Automated High / Medium / Low categorization.</p> 
+    </div> 
+</div> 
+<!-- ===== FOOTER ===== -->
+<footer class="footer-custom">
+    <div class="container">
+        <div class="row">
+
+            <div class="col-md-4">
+                <h6>MainteneX</h6>
+                <p>AI-driven predictive maintenance system for energy infrastructure.</p>
+            </div>
+
+            <div class="col-md-4">
+                <h6>Quick Links</h6>
+                <a class="nav-link d-inline" href="{{ url_for('transformer_main') }}">Dashboard</a>
+                <p><a href="{{ url_for('transformer') }}">Risk Assessment</a></p>
+            </div>
+
+            <div class="col-md-4">
+                <h6>Contact</h6>
+                <p>Email: support@maintenex.ai</p>
+                <p>© 2026 MainteneX. All Rights Reserved.</p>
+            </div>
+
+        </div>
+    </div>
+</footer>
+<script>
+
+const highRisk = {{ risk_counts["High"] }};
+const mediumRisk = {{ risk_counts["Medium"] }};
+const lowRisk = {{ risk_counts["Low"] }};
+
+const ctx = document.getElementById('riskChart').getContext('2d');
+
+new Chart(ctx, {
+
+type: 'pie',
+
+data: {
+labels: ['High Risk', 'Medium Risk', 'Low Risk'],
+
+datasets: [{
+data: [highRisk, mediumRisk, lowRisk],
+
+backgroundColor: [
+'#ef4444',
+'#facc15',
+'#22c55e'
+],
+
+borderColor:'#1e293b',
+borderWidth:2
+}]
+},
+
+options: {
+
+plugins:{
+legend:{
+labels:{
+color:'#ffffff',
+font:{size:14}
+}
+}
+}
+
+}
+
+});
+
+</script>
+</body>
+</html>

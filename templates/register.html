@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div>
+</div>
+
+<div class="container" style="min-height:85vh; display:flex; align-items:center; justify-content:center;">
+
+    <div class="glass-card" style="width:450px;">
+        <h3 class="text-center mb-2">Create Account</h3>
+        
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category if category != 'message' else 'info' }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+            <div class="mb-3">
+                <label class="form-label small fw-bold text-uppercase">Full Name</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-white border-0"><i class="bi bi-person"></i></span>
+                    <input type="text" name="name" class="form-control" placeholder="Name" required>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label small fw-bold text-uppercase">Email Address</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-white border-0"><i class="bi bi-envelope"></i></span>
+                    <input type="email" name="email" class="form-control" placeholder="name@company.com" required>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label small fw-bold text-uppercase">Password</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-white border-0"><i class="bi bi-lock"></i></span>
+                    <input type="password" name="password" class="form-control" placeholder="••••••••" required>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label small fw-bold text-uppercase">User Role</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-white border-0"><i class="bi bi-briefcase"></i></span>
+                    <select name="role" class="form-select">
+                        <option value="transformer">Transformer User</option>
+                        <option value="pipeline">Pipeline User</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 py-2 fw-bold">
+                Register Now
+            </button>
+        </form>
+
+        <p class="text-center mt-4 mb-0">
+            Already have an account? 
+            <a href="/login" style="color:#00e0ff; text-decoration: none; font-weight: 600;">Login</a>
+        </p>
+    </div>
+</div>
+
+<style>
+    /* Harmonizing the Register specific elements with your Base CSS */
+    .input-group-text {
+        color: #0096c7;
+        border-radius: 10px 0 0 10px !important;
+    }
+    .form-control, .form-select {
+        border-radius: 0 10px 10px 0 !important;
+        border: none;
+        padding: 10px;
+    }
+    .form-control:focus, .form-select:focus {
+        box-shadow: 0 0 0 3px rgba(0, 224, 255, 0.25);
+        border: none;
+    }
+    .glass-card {
+        /* Ensuring padding is consistent with Login */
+        padding: 40px !important; 
+    }
+</style>
+{% endblock %}

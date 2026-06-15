@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MainteneX | Pipeline Registry</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+<style>
+body {
+    margin: 0;
+    background: linear-gradient(rgba(10,20,40,0.95), rgba(10,20,40,0.98)),
+                url("{{ url_for('static', filename='images/water.jpg') }}") center/cover fixed;
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+}
+.navbar-custom {
+    background: rgba(10,20,40,0.95);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.navbar-brand { font-weight: 700; color: #38bdf8 !important; }
+.nav-link { color: #cbd5e1 !important; margin-left: 20px; }
+.nav-link:hover { color: #38bdf8 !important; }
+.container-main { padding-top: 100px; }
+.table-card {
+    background: rgba(30,41,59,0.75);
+    border-radius: 16px;
+    padding: 25px;
+}
+.table { background: transparent !important; color: #cbd5e1 !important; }
+.table th {
+    background: transparent !important;
+    color: #38bdf8 !important;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+.table td {
+    background: transparent !important;
+    color: #cbd5e1 !important;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    vertical-align: middle;
+}
+.table tbody tr:hover { background: rgba(56,189,248,0.06); }
+.id-badge {
+    background: rgba(56,189,248,0.15);
+    color: #38bdf8;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-family: 'Courier New', monospace;
+}
+.btn-inspect {
+    background: #38bdf8;
+    color: #0f172a;
+    border: none;
+    padding: 5px 14px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.2s;
+}
+.btn-inspect:hover {
+    background: #7dd3fc;
+    color: #0f172a;
+    transform: translateY(-1px);
+}
+.btn-delete {
+    color: #ef4444;
+    border: 1px solid rgba(239,68,68,0.3);
+    background: transparent;
+    padding: 5px 12px;
+    border-radius: 7px;
+    font-size: 13px;
+    text-decoration: none;
+    transition: 0.2s;
+}
+.btn-delete:hover {
+    background: #ef4444;
+    color: white;
+}
+.btn-deleted {
+    background: #334155;
+    color: #64748b;
+    border: none;
+    padding: 5px 12px;
+    border-radius: 7px;
+    font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="#">
+            <i class="bi bi-shield-check me-2"></i>MainteneX
+        </a>
+        <div class="ms-auto d-flex align-items-center">
+            <a class="nav-link" href="/pipeline">Dashboard</a>
+            <a class="nav-link" href="/pipeline_list">Pipelines</a>
+            <a class="nav-link" href="/pipeline_history">History</a>
+            <a class="nav-link text-danger" href="/logout">
+                <i class="bi bi-box-arrow-right"></i> Logout
+            </a>
+        </div>
+    </div>
+</nav>
+
+<div class="container container-main">
+
+    <h3 class="mb-1">Registered Pipelines</h3>
+    <p style="color:#64748b; font-size:13px; margin-bottom:24px;">
+        Click Inspect to run a risk assessment on any pipeline.
+    </p>
+
+    <div class="table-card">
+        <div class="table-responsive">
+        <table class="table table-borderless">
+            <thead>
+                <tr>
+                    <th>Pipeline ID</th>
+                    <th>Pipe Size (mm)</th>
+                    <th>Thickness (mm)</th>
+                    <th>Material</th>
+                    <th>Grade</th>
+                    <th>Risk</th>
+                    <th>Last Updated</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for p in pipelines %}
+            <tr>
+                <td><span class="id-badge">{{ p[1] }}</span></td>
+                <td>{{ p[2] }}</td>
+                <td>{{ p[3] }}</td>
+                <td>{{ p[4] }}</td>
+                <td>{{ p[5] }}</td>
+                <td>
+                    {% if p[6] == "High" %}
+                        <span class="badge bg-danger">High</span>
+                    {% elif p[6] == "Medium" %}
+                        <span class="badge bg-warning text-dark">Medium</span>
+                    {% elif p[6] == "Low" %}
+                        <span class="badge bg-success">Low</span>
+                    {% else %}
+                        <span class="badge bg-secondary">Not Inspected</span>
+                    {% endif %}
+                </td>
+                <td style="font-size:13px; color:#64748b;">
+                    {% if p[7] %}
+                        {{ p[7] }}
+                    {% else %}
+                        —
+                    {% endif %}
+                </td>
+                <td>
+                    {% if p[8] == 1 %}
+                        <button class="btn-deleted" disabled>
+                            <i class="bi bi-trash"></i> Deleted
+                        </button>
+                    {% else %}
+                        <a href="/pipeline" class="btn-inspect me-2">
+                            <i class="bi bi-search"></i> Inspect
+                        </a>
+                        <a href="/delete_pipeline/{{ p[0] }}"
+                           class="btn-delete"
+                           onclick="return confirm('Are you sure you want to delete this pipeline?')">
+                            <i class="bi bi-trash"></i>
+                        </a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
